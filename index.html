@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAMBORGHINI | TELEMETRY DATA</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lambo-yellow: #f1c40f;
+        --lambo-black: #030303;
+        --glass-bg: rgba(20, 20, 20, 0.6);
+        --border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--lambo-black);
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(241, 196, 15, 0.05) 0%,
+            transparent 50%
+          ),
+          linear-gradient(0deg, #000000 0%, #0a0a0a 100%);
+        color: #ffffff;
+        font-family: "Montserrat", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .top-accent {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #000, var(--lambo-yellow), #000);
+      }
+
+      .container {
+        width: 95%;
+        max-width: 1400px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        padding: 30px 0;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .brand {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        letter-spacing: 10px;
+        text-transform: uppercase;
+        background: linear-gradient(to bottom, #ffffff, #777777);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+      }
+
+      .system-status {
+        display: flex;
+        align-items: center;
+        font-size: 0.75rem;
+        color: var(--lambo-yellow);
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--lambo-yellow);
+        border-radius: 50%;
+        margin-right: 12px;
+        box-shadow: 0 0 12px var(--lambo-yellow);
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(0.95);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0.95);
+          opacity: 0.5;
+        }
+      }
+
+      .iframe-wrapper {
+        position: relative;
+        background: var(--glass-bg);
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+        flex-grow: 1;
+        display: flex;
+      }
+
+      .iframe-wrapper:hover {
+        border-color: rgba(241, 196, 15, 0.4);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 1),
+          0 0 20px rgba(241, 196, 15, 0.1);
+      }
+
+      iframe {
+        width: 100%;
+        height: 750px;
+        border: none;
+        border-radius: 8px;
+        background-color: #0d0d0d;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        font-size: 0.65rem;
+        color: #555;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .footer-left {
+        border-left: 2px solid var(--lambo-yellow);
+        padding-left: 10px;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-accent"></div>
+
+    <div class="container">
+      <div class="header">
+        <h1 class="brand">Lamborghini</h1>
+        <div class="system-status">
+          <div class="dot"></div>
+          LIVE TELEMETRY
+        </div>
+      </div>
+
+      <div class="iframe-wrapper">
+        <iframe
+          src="https://lookerstudio.google.com/embed/reporting/b88f7e2b-7819-47ed-817b-184f62a88782/page/bLkpF"
+          allowfullscreen
+          sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        >
+        </iframe>
+      </div>
+
+      <div class="footer">
+        <div class="footer-left">PERFORMANCE ANALYTICS ENGINE</div>
+        <div>© AUTOMOBILI LAMBORGHINI S.P.A.</div>
+      </div>
+    </div>
+  </body>
+</html>
